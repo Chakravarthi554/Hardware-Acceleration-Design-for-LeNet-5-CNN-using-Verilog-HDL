@@ -1,0 +1,908 @@
+$date
+    Jul  9, 2026  06:53:15
+$end
+$version
+    TOOL:	xmsim(64)	22.09-s003
+$end
+$timescale
+    1 ps
+$end
+
+$scope module tb_convolver $end
+$var reg       1 !    clk $end
+$var reg       1 "    reset $end
+$var reg       1 #    load_weights $end
+$var reg       8 $    w[0] [7:0] $end
+$var reg       8 %    w[1] [7:0] $end
+$var reg       8 &    w[2] [7:0] $end
+$var reg       8 '    w[3] [7:0] $end
+$var reg       8 (    w[4] [7:0] $end
+$var reg       8 )    w[5] [7:0] $end
+$var reg       8 *    w[6] [7:0] $end
+$var reg       8 +    w[7] [7:0] $end
+$var reg       8 ,    w[8] [7:0] $end
+$var reg       8 -    w[9] [7:0] $end
+$var reg       8 .    w[10] [7:0] $end
+$var reg       8 /    w[11] [7:0] $end
+$var reg       8 0    w[12] [7:0] $end
+$var reg       8 1    w[13] [7:0] $end
+$var reg       8 2    w[14] [7:0] $end
+$var reg       8 3    w[15] [7:0] $end
+$var reg       8 4    w[16] [7:0] $end
+$var reg       8 5    w[17] [7:0] $end
+$var reg       8 6    w[18] [7:0] $end
+$var reg       8 7    w[19] [7:0] $end
+$var reg       8 8    w[20] [7:0] $end
+$var reg       8 9    w[21] [7:0] $end
+$var reg       8 :    w[22] [7:0] $end
+$var reg       8 ;    w[23] [7:0] $end
+$var reg       8 <    w[24] [7:0] $end
+$var reg       8 =    p[0] [7:0] $end
+$var reg       8 >    p[1] [7:0] $end
+$var reg       8 ?    p[2] [7:0] $end
+$var reg       8 @    p[3] [7:0] $end
+$var reg       8 A    p[4] [7:0] $end
+$var reg       8 B    p[5] [7:0] $end
+$var reg       8 C    p[6] [7:0] $end
+$var reg       8 D    p[7] [7:0] $end
+$var reg       8 E    p[8] [7:0] $end
+$var reg       8 F    p[9] [7:0] $end
+$var reg       8 G    p[10] [7:0] $end
+$var reg       8 H    p[11] [7:0] $end
+$var reg       8 I    p[12] [7:0] $end
+$var reg       8 J    p[13] [7:0] $end
+$var reg       8 K    p[14] [7:0] $end
+$var reg       8 L    p[15] [7:0] $end
+$var reg       8 M    p[16] [7:0] $end
+$var reg       8 N    p[17] [7:0] $end
+$var reg       8 O    p[18] [7:0] $end
+$var reg       8 P    p[19] [7:0] $end
+$var reg       8 Q    p[20] [7:0] $end
+$var reg       8 R    p[21] [7:0] $end
+$var reg       8 S    p[22] [7:0] $end
+$var reg       8 T    p[23] [7:0] $end
+$var reg       8 U    p[24] [7:0] $end
+$var wire     32 V    conv_out [31:0] $end
+$var integer  32 W    i $end
+
+$scope module uut $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      1 Z    load_weights  $end
+$var wire      8 [    w0 [7:0] $end
+$var wire      8 \    w1 [7:0] $end
+$var wire      8 ]    w2 [7:0] $end
+$var wire      8 ^    w3 [7:0] $end
+$var wire      8 _    w4 [7:0] $end
+$var wire      8 `    w5 [7:0] $end
+$var wire      8 a    w6 [7:0] $end
+$var wire      8 b    w7 [7:0] $end
+$var wire      8 c    w8 [7:0] $end
+$var wire      8 d    w9 [7:0] $end
+$var wire      8 e    w10 [7:0] $end
+$var wire      8 f    w11 [7:0] $end
+$var wire      8 g    w12 [7:0] $end
+$var wire      8 h    w13 [7:0] $end
+$var wire      8 i    w14 [7:0] $end
+$var wire      8 j    w15 [7:0] $end
+$var wire      8 k    w16 [7:0] $end
+$var wire      8 l    w17 [7:0] $end
+$var wire      8 m    w18 [7:0] $end
+$var wire      8 n    w19 [7:0] $end
+$var wire      8 o    w20 [7:0] $end
+$var wire      8 p    w21 [7:0] $end
+$var wire      8 q    w22 [7:0] $end
+$var wire      8 r    w23 [7:0] $end
+$var wire      8 s    w24 [7:0] $end
+$var wire      8 t    p0 [7:0] $end
+$var wire      8 u    p1 [7:0] $end
+$var wire      8 v    p2 [7:0] $end
+$var wire      8 w    p3 [7:0] $end
+$var wire      8 x    p4 [7:0] $end
+$var wire      8 y    p5 [7:0] $end
+$var wire      8 z    p6 [7:0] $end
+$var wire      8 {    p7 [7:0] $end
+$var wire      8 |    p8 [7:0] $end
+$var wire      8 }    p9 [7:0] $end
+$var wire      8 ~    p10 [7:0] $end
+$var wire      8 !!   p11 [7:0] $end
+$var wire      8 "!   p12 [7:0] $end
+$var wire      8 #!   p13 [7:0] $end
+$var wire      8 $!   p14 [7:0] $end
+$var wire      8 %!   p15 [7:0] $end
+$var wire      8 &!   p16 [7:0] $end
+$var wire      8 '!   p17 [7:0] $end
+$var wire      8 (!   p18 [7:0] $end
+$var wire      8 )!   p19 [7:0] $end
+$var wire      8 *!   p20 [7:0] $end
+$var wire      8 +!   p21 [7:0] $end
+$var wire      8 ,!   p22 [7:0] $end
+$var wire      8 -!   p23 [7:0] $end
+$var wire      8 .!   p24 [7:0] $end
+$var wire     32 V    conv_out [31:0] $end
+$var wire     16 /!   prod[0] [15:0] $end
+$var wire     16 0!   prod[1] [15:0] $end
+$var wire     16 1!   prod[2] [15:0] $end
+$var wire     16 2!   prod[3] [15:0] $end
+$var wire     16 3!   prod[4] [15:0] $end
+$var wire     16 4!   prod[5] [15:0] $end
+$var wire     16 5!   prod[6] [15:0] $end
+$var wire     16 6!   prod[7] [15:0] $end
+$var wire     16 7!   prod[8] [15:0] $end
+$var wire     16 8!   prod[9] [15:0] $end
+$var wire     16 9!   prod[10] [15:0] $end
+$var wire     16 :!   prod[11] [15:0] $end
+$var wire     16 ;!   prod[12] [15:0] $end
+$var wire     16 <!   prod[13] [15:0] $end
+$var wire     16 =!   prod[14] [15:0] $end
+$var wire     16 >!   prod[15] [15:0] $end
+$var wire     16 ?!   prod[16] [15:0] $end
+$var wire     16 @!   prod[17] [15:0] $end
+$var wire     16 A!   prod[18] [15:0] $end
+$var wire     16 B!   prod[19] [15:0] $end
+$var wire     16 C!   prod[20] [15:0] $end
+$var wire     16 D!   prod[21] [15:0] $end
+$var wire     16 E!   prod[22] [15:0] $end
+$var wire     16 F!   prod[23] [15:0] $end
+$var wire     16 G!   prod[24] [15:0] $end
+
+$scope module sm0 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 [    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 t    pixel_in [7:0] $end
+$var reg      16 H!   product_out [15:0] $end
+$var reg       8 I!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm1 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 \    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 u    pixel_in [7:0] $end
+$var reg      16 J!   product_out [15:0] $end
+$var reg       8 K!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm2 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 ]    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 v    pixel_in [7:0] $end
+$var reg      16 L!   product_out [15:0] $end
+$var reg       8 M!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm3 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 ^    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 w    pixel_in [7:0] $end
+$var reg      16 N!   product_out [15:0] $end
+$var reg       8 O!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm4 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 _    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 x    pixel_in [7:0] $end
+$var reg      16 P!   product_out [15:0] $end
+$var reg       8 Q!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm5 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 `    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 y    pixel_in [7:0] $end
+$var reg      16 R!   product_out [15:0] $end
+$var reg       8 S!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm6 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 a    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 z    pixel_in [7:0] $end
+$var reg      16 T!   product_out [15:0] $end
+$var reg       8 U!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm7 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 b    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 {    pixel_in [7:0] $end
+$var reg      16 V!   product_out [15:0] $end
+$var reg       8 W!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm8 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 c    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 |    pixel_in [7:0] $end
+$var reg      16 X!   product_out [15:0] $end
+$var reg       8 Y!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm9 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 d    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 }    pixel_in [7:0] $end
+$var reg      16 Z!   product_out [15:0] $end
+$var reg       8 [!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm10 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 e    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 ~    pixel_in [7:0] $end
+$var reg      16 \!   product_out [15:0] $end
+$var reg       8 ]!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm11 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 f    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 !!   pixel_in [7:0] $end
+$var reg      16 ^!   product_out [15:0] $end
+$var reg       8 _!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm12 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 g    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 "!   pixel_in [7:0] $end
+$var reg      16 `!   product_out [15:0] $end
+$var reg       8 a!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm13 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 h    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 #!   pixel_in [7:0] $end
+$var reg      16 b!   product_out [15:0] $end
+$var reg       8 c!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm14 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 i    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 $!   pixel_in [7:0] $end
+$var reg      16 d!   product_out [15:0] $end
+$var reg       8 e!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm15 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 j    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 %!   pixel_in [7:0] $end
+$var reg      16 f!   product_out [15:0] $end
+$var reg       8 g!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm16 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 k    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 &!   pixel_in [7:0] $end
+$var reg      16 h!   product_out [15:0] $end
+$var reg       8 i!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm17 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 l    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 '!   pixel_in [7:0] $end
+$var reg      16 j!   product_out [15:0] $end
+$var reg       8 k!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm18 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 m    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 (!   pixel_in [7:0] $end
+$var reg      16 l!   product_out [15:0] $end
+$var reg       8 m!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm19 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 n    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 )!   pixel_in [7:0] $end
+$var reg      16 n!   product_out [15:0] $end
+$var reg       8 o!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm20 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 o    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 *!   pixel_in [7:0] $end
+$var reg      16 p!   product_out [15:0] $end
+$var reg       8 q!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm21 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 p    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 +!   pixel_in [7:0] $end
+$var reg      16 r!   product_out [15:0] $end
+$var reg       8 s!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm22 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 q    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 ,!   pixel_in [7:0] $end
+$var reg      16 t!   product_out [15:0] $end
+$var reg       8 u!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm23 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 r    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 -!   pixel_in [7:0] $end
+$var reg      16 v!   product_out [15:0] $end
+$var reg       8 w!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module sm24 $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire      8 s    weight_in [7:0] $end
+$var wire      1 Z    load_weight  $end
+$var wire      8 .!   pixel_in [7:0] $end
+$var reg      16 x!   product_out [15:0] $end
+$var reg       8 y!   weight_reg [7:0] $end
+$upscope $end
+
+
+$scope module adder_tree $end
+$var wire      1 X    clk  $end
+$var wire      1 Y    reset  $end
+$var wire     16 /!   in0 [15:0] $end
+$var wire     16 0!   in1 [15:0] $end
+$var wire     16 1!   in2 [15:0] $end
+$var wire     16 2!   in3 [15:0] $end
+$var wire     16 3!   in4 [15:0] $end
+$var wire     16 4!   in5 [15:0] $end
+$var wire     16 5!   in6 [15:0] $end
+$var wire     16 6!   in7 [15:0] $end
+$var wire     16 7!   in8 [15:0] $end
+$var wire     16 8!   in9 [15:0] $end
+$var wire     16 9!   in10 [15:0] $end
+$var wire     16 :!   in11 [15:0] $end
+$var wire     16 ;!   in12 [15:0] $end
+$var wire     16 <!   in13 [15:0] $end
+$var wire     16 =!   in14 [15:0] $end
+$var wire     16 >!   in15 [15:0] $end
+$var wire     16 ?!   in16 [15:0] $end
+$var wire     16 @!   in17 [15:0] $end
+$var wire     16 A!   in18 [15:0] $end
+$var wire     16 B!   in19 [15:0] $end
+$var wire     16 C!   in20 [15:0] $end
+$var wire     16 D!   in21 [15:0] $end
+$var wire     16 E!   in22 [15:0] $end
+$var wire     16 F!   in23 [15:0] $end
+$var wire     16 G!   in24 [15:0] $end
+$var reg      32 z!   sum_out [31:0] $end
+$var reg      32 {!   sum_stage1[0] [31:0] $end
+$var reg      32 |!   sum_stage1[1] [31:0] $end
+$var reg      32 }!   sum_stage1[2] [31:0] $end
+$var reg      32 ~!   sum_stage1[3] [31:0] $end
+$var reg      32 !"   sum_stage1[4] [31:0] $end
+$var reg      32 ""   sum_stage1[5] [31:0] $end
+$var reg      32 #"   sum_stage1[6] [31:0] $end
+$var reg      32 $"   sum_stage1[7] [31:0] $end
+$var reg      32 %"   sum_stage1[8] [31:0] $end
+$var reg      32 &"   sum_stage1[9] [31:0] $end
+$var reg      32 '"   sum_stage1[10] [31:0] $end
+$var reg      32 ("   sum_stage1[11] [31:0] $end
+$var reg      32 )"   sum_stage1[12] [31:0] $end
+$var reg      32 *"   sum_stage2[0] [31:0] $end
+$var reg      32 +"   sum_stage2[1] [31:0] $end
+$var reg      32 ,"   sum_stage2[2] [31:0] $end
+$var reg      32 -"   sum_stage2[3] [31:0] $end
+$var reg      32 ."   sum_stage2[4] [31:0] $end
+$var reg      32 /"   sum_stage2[5] [31:0] $end
+$var reg      32 0"   sum_stage2[6] [31:0] $end
+$var reg      32 1"   sum_stage3[0] [31:0] $end
+$var reg      32 2"   sum_stage3[1] [31:0] $end
+$var reg      32 3"   sum_stage3[2] [31:0] $end
+$var reg      32 4"   sum_stage3[3] [31:0] $end
+$var reg      32 5"   sum_stage4[0] [31:0] $end
+$var reg      32 6"   sum_stage4[1] [31:0] $end
+$var integer  32 7"   i $end
+$upscope $end
+
+$upscope $end
+
+$upscope $end
+
+$enddefinitions $end
+$dumpvars
+0!
+1"
+0#
+b0 $
+b1 %
+b10 &
+b11 '
+b100 (
+b101 )
+b110 *
+b111 +
+b1000 ,
+b1001 -
+b1010 .
+b1011 /
+b1100 0
+b1101 1
+b1110 2
+b1111 3
+b10000 4
+b10001 5
+b10010 6
+b10011 7
+b10100 8
+b10101 9
+b10110 :
+b10111 ;
+b11000 <
+b1 =
+b1 >
+b1 ?
+b1 @
+b1 A
+b1 B
+b1 C
+b1 D
+b1 E
+b1 F
+b1 G
+b1 H
+b1 I
+b1 J
+b1 K
+b1 L
+b1 M
+b1 N
+b1 O
+b1 P
+b1 Q
+b1 R
+b1 S
+b1 T
+b1 U
+b0 V
+b11001 W
+0X
+1Y
+0Z
+b0 [
+b1 \
+b10 ]
+b11 ^
+b100 _
+b101 `
+b110 a
+b111 b
+b1000 c
+b1001 d
+b1010 e
+b1011 f
+b1100 g
+b1101 h
+b1110 i
+b1111 j
+b10000 k
+b10001 l
+b10010 m
+b10011 n
+b10100 o
+b10101 p
+b10110 q
+b10111 r
+b11000 s
+b1 t
+b1 u
+b1 v
+b1 w
+b1 x
+b1 y
+b1 z
+b1 {
+b1 |
+b1 }
+b1 ~
+b1 !!
+b1 "!
+b1 #!
+b1 $!
+b1 %!
+b1 &!
+b1 '!
+b1 (!
+b1 )!
+b1 *!
+b1 +!
+b1 ,!
+b1 -!
+b1 .!
+b0 /!
+b0 0!
+b0 1!
+b0 2!
+b0 3!
+b0 4!
+b0 5!
+b0 6!
+b0 7!
+b0 8!
+b0 9!
+b0 :!
+b0 ;!
+b0 <!
+b0 =!
+b0 >!
+b0 ?!
+b0 @!
+b0 A!
+b0 B!
+b0 C!
+b0 D!
+b0 E!
+b0 F!
+b0 G!
+b0 H!
+b0 I!
+b0 J!
+b0 K!
+b0 L!
+b0 M!
+b0 N!
+b0 O!
+b0 P!
+b0 Q!
+b0 R!
+b0 S!
+b0 T!
+b0 U!
+b0 V!
+b0 W!
+b0 X!
+b0 Y!
+b0 Z!
+b0 [!
+b0 \!
+b0 ]!
+b0 ^!
+b0 _!
+b0 `!
+b0 a!
+b0 b!
+b0 c!
+b0 d!
+b0 e!
+b0 f!
+b0 g!
+b0 h!
+b0 i!
+b0 j!
+b0 k!
+b0 l!
+b0 m!
+b0 n!
+b0 o!
+b0 p!
+b0 q!
+b0 r!
+b0 s!
+b0 t!
+b0 u!
+b0 v!
+b0 w!
+b0 x!
+b0 y!
+b0 z!
+b0 {!
+b0 |!
+b0 }!
+b0 ~!
+b0 !"
+b0 ""
+b0 #"
+b0 $"
+b0 %"
+b0 &"
+b0 '"
+b0 ("
+b0 )"
+b0 *"
+b0 +"
+b0 ,"
+b0 -"
+b0 ."
+b0 /"
+b0 0"
+b0 1"
+b0 2"
+b0 3"
+b0 4"
+b0 5"
+b0 6"
+b100 7"
+$end
+#5000
+1!
+1X
+b0 7"
+b1 7"
+b10 7"
+b11 7"
+b100 7"
+b101 7"
+b110 7"
+b111 7"
+b1000 7"
+b1001 7"
+b1010 7"
+b1011 7"
+b1100 7"
+b1101 7"
+b0 7"
+b1 7"
+b10 7"
+b11 7"
+b100 7"
+b101 7"
+b110 7"
+b111 7"
+b0 7"
+b1 7"
+b10 7"
+b11 7"
+b100 7"
+#10000
+0!
+0X
+#15000
+1!
+1X
+#20000
+0"
+1#
+0!
+0X
+1Z
+0Y
+#25000
+1!
+1X
+b11000 y!
+b10111 w!
+b10110 u!
+b10101 s!
+b10100 q!
+b10011 o!
+b10010 m!
+b10001 k!
+b10000 i!
+b1111 g!
+b1110 e!
+b1101 c!
+b1100 a!
+b1011 _!
+b1010 ]!
+b1001 [!
+b1000 Y!
+b111 W!
+b110 U!
+b101 S!
+b100 Q!
+b11 O!
+b10 M!
+b1 K!
+#30000
+0#
+0!
+0X
+0Z
+#35000
+1!
+1X
+b11000 x!
+b10111 v!
+b10110 t!
+b10101 r!
+b10100 p!
+b10011 n!
+b10010 l!
+b10001 j!
+b10000 h!
+b1111 f!
+b1110 d!
+b1101 b!
+b1100 `!
+b1011 ^!
+b1010 \!
+b1001 Z!
+b1000 X!
+b111 V!
+b110 T!
+b101 R!
+b100 P!
+b11 N!
+b10 L!
+b1 J!
+b1 0!
+b10 1!
+b11 2!
+b100 3!
+b101 4!
+b110 5!
+b111 6!
+b1000 7!
+b1001 8!
+b1010 9!
+b1011 :!
+b1100 ;!
+b1101 <!
+b1110 =!
+b1111 >!
+b10000 ?!
+b10001 @!
+b10010 A!
+b10011 B!
+b10100 C!
+b10101 D!
+b10110 E!
+b10111 F!
+b11000 G!
+#40000
+0!
+0X
+#45000
+1!
+1X
+b1 {!
+b101 |!
+b1001 }!
+b1101 ~!
+b10001 !"
+b10101 ""
+b11001 #"
+b11101 $"
+b100001 %"
+b100101 &"
+b101001 '"
+b101101 ("
+b11000 )"
+#50000
+0!
+0X
+#55000
+1!
+1X
+b110 *"
+b10110 +"
+b100110 ,"
+b110110 -"
+b1000110 ."
+b1010110 /"
+b11000 0"
+#60000
+0!
+0X
+#65000
+1!
+1X
+b11100 1"
+b1011100 2"
+b10011100 3"
+b11000 4"
+#70000
+0!
+0X
+#75000
+1!
+1X
+b1111000 5"
+b10110100 6"
+#80000
+0!
+0X
+#85000
+1!
+1X
+b100101100 z!
+b100101100 V
+#90000
+0!
+0X
+#95000
+1!
+1X
+#100000
+0!
+0X
+#105000
+1!
+1X
+#110000
+0!
+0X
+#115000
+1!
+1X
+#120000
+0!
+0X
+#125000
+1!
+1X
+#130000

@@ -1,0 +1,10 @@
+xrun(64): 22.09-s003: (c) Copyright 1995-2022 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	22.09-s003: Started on Jul 09, 2026 at 06:59:35 EDT
+xrun
+	../RTL/store_multiplier.v
+	../RTL/addition_tree.v
+	../RTL/convolver.v
+	../Testbench/tb_convolver.v
+	-access +rwc
+	-timescale 1ns/1ps
+xrun: *W,WKWTLK: Waiting for a Exclusive lock on file '/home/ou/Desktop/HardwareAccelerator/Simulation/xcelium.d/run.lnx8664.22.09.d/.xmlib.lock'. pid:37247.
